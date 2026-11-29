@@ -21,8 +21,89 @@
 
 ---
 
+## The map at a glance
+
+Four levels, five skill branches. Arrows point from a skill to what it unlocks. This is a simplified view with 22 of the 35 skills.
+
+```mermaid
+flowchart LR
+    subgraph L1["Level 1 · Foundations"]
+        direction TB
+        py["🐍 Python & APIs"]
+        llm["🧠 LLM fundamentals"]
+        prompt["💬 Prompt & context"]
+        write["📝 Technical writing"]
+        domain["🏭 Domain fluency"]
+    end
+    subgraph L2["Level 2 · Builder"]
+        direction TB
+        integ["🔌 Enterprise integration"]
+        agents["🕹️ Agents & tool use"]
+        rag["🔎 RAG & retrieval"]
+        sec["🔐 Security & data"]
+        discover["👂 Customer discovery"]
+        decomp["🧱 Problem decomposition"]
+    end
+    subgraph L3["Level 3 · Deployer"]
+        direction TB
+        prod["🛡️ Prod hardening"]
+        evals["🎯 Evals & LLM-judge"]
+        cost["💰 Cost engineering"]
+        comply["⚖️ Compliance"]
+        scope["📐 Scope & baseline"]
+        pilot["🚩 Pilot & first slice"]
+        adopt["📣 Adoption & ROI"]
+    end
+    subgraph L4["Level 4 · Advanced AI FDE"]
+        direction TB
+        ontology["🕸️ Ontology layer"]
+        autonomy["🪜 Autonomy ladder"]
+        mission["🛰️ Mission-critical"]
+        loop["♻️ Field → product"]
+    end
+    py --> integ
+    llm --> agents
+    prompt --> agents
+    prompt --> rag
+    llm --> sec
+    write --> discover
+    write --> decomp
+    domain --> discover
+    integ --> prod
+    agents --> evals
+    rag --> evals
+    agents --> cost
+    sec --> comply
+    discover --> scope
+    decomp --> pilot
+    discover --> adopt
+    integ --> ontology
+    evals --> autonomy
+    prod --> mission
+    comply --> mission
+    pilot --> loop
+    adopt --> loop
+    class py,integ,prod,ontology eng
+    class llm,prompt,agents,rag,evals,cost,autonomy ai
+    class sec,comply,mission trust
+    class write,discover,decomp,scope,pilot,adopt,loop dlv
+    class domain dom
+    classDef eng fill:#DCE8F5,stroke:#2C5F8F,stroke-width:2px,color:#1E292D
+    classDef ai fill:#E8E0F5,stroke:#6A4C9C,stroke-width:2px,color:#1E292D
+    classDef trust fill:#F6DEDE,stroke:#A83636,stroke-width:2px,color:#1E292D
+    classDef dlv fill:#D8EFE5,stroke:#1D7356,stroke-width:2px,color:#1E292D
+    classDef dom fill:#F6E7CF,stroke:#B5700F,stroke-width:2px,color:#1E292D
+    style L1 fill:#F4F6F2,stroke:#9AA8A0
+    style L2 fill:#F4F6F2,stroke:#9AA8A0
+    style L3 fill:#F4F6F2,stroke:#9AA8A0
+    style L4 fill:#F4F6F2,stroke:#9AA8A0
+```
+
+<p align="center"><a href="https://osisdie.github.io/fde-atlas/"><img src="docs/assets/skill-map.png" alt="Interactive FDE skill map: pick a role route, click any skill for details" width="880"></a><br><sub>▶ <a href="https://osisdie.github.io/fde-atlas/">Open the interactive map</a> for all 35 skills, role routes, resources, and progress tracking.</sub></p>
+
 ## Contents
 
+- [The map at a glance](#the-map-at-a-glance)
 - [What is an FDE?](#what-is-an-fde)
 - [The one-paragraph insight](#the-one-paragraph-insight)
 - [The role family](#the-role-family)
@@ -53,6 +134,37 @@ Palantir created the role in the 2010s (FDSE, nicknamed "Delta"). Frontier AI la
 Full write-up: [docs/insights.md](docs/insights.md)
 
 ## The role family
+
+Three axes, five specialties. Thick arrows show a role's primary axis, dotted arrows a strong secondary one.
+
+```mermaid
+flowchart LR
+    B(["🛠️ Build"])
+    U(["🧭 Understand"])
+    L(["🚀 Land"])
+    FDE["FDE / FDSE<br/>Palantir “Delta”"]
+    AIE["FD AI Engineer<br/>Anthropic / OpenAI FDE"]
+    PM["FD PM"]
+    ST["Deployment Strategist<br/>Palantir “Echo”"]
+    SME["FD SME<br/>Domain expert"]
+    B ==> FDE
+    B ==> AIE
+    U ==> SME
+    L ==> ST
+    L ==> PM
+    L -.-> FDE
+    L -.-> AIE
+    U -.-> ST
+    U -.-> PM
+    class B,FDE,AIE eng
+    class U,SME dom
+    class L,PM,ST dlv
+    classDef eng fill:#DCE8F5,stroke:#2C5F8F,stroke-width:2px,color:#1E292D
+    classDef ai fill:#E8E0F5,stroke:#6A4C9C,stroke-width:2px,color:#1E292D
+    classDef trust fill:#F6DEDE,stroke:#A83636,stroke-width:2px,color:#1E292D
+    classDef dlv fill:#D8EFE5,stroke:#1D7356,stroke-width:2px,color:#1E292D
+    classDef dom fill:#F6E7CF,stroke:#B5700F,stroke-width:2px,color:#1E292D
+```
 
 | Role | Primary axis | Owns | Typical titles |
 |---|---|---|---|

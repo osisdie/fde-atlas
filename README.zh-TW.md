@@ -21,8 +21,89 @@
 
 ---
 
+## 一眼看懂技能地圖
+
+四個等級、五條技能分支，箭頭從前置技能指向它解鎖的技能。這是簡化版，列出 35 項技能中的 22 項。
+
+```mermaid
+flowchart LR
+    subgraph L1["第 1 級 · 基礎"]
+        direction TB
+        py["🐍 Python 與 API"]
+        llm["🧠 LLM 基礎"]
+        prompt["💬 Prompt 與 context"]
+        write["📝 技術寫作"]
+        domain["🏭 領域知識"]
+    end
+    subgraph L2["第 2 級 · Builder"]
+        direction TB
+        integ["🔌 企業系統整合"]
+        agents["🕹️ Agents 與工具"]
+        rag["🔎 RAG 與檢索"]
+        sec["🔐 資安與資料"]
+        discover["👂 客戶需求探索"]
+        decomp["🧱 問題拆解"]
+    end
+    subgraph L3["第 3 級 · Deployer"]
+        direction TB
+        prod["🛡️ 上線強化"]
+        evals["🎯 Evals 與評審模型"]
+        cost["💰 成本工程"]
+        comply["⚖️ 法遵"]
+        scope["📐 範疇與基準線"]
+        pilot["🚩 試點與第一刀"]
+        adopt["📣 導入與 ROI"]
+    end
+    subgraph L4["第 4 級 · 進階 AI FDE"]
+        direction TB
+        ontology["🕸️ Ontology 語意層"]
+        autonomy["🪜 自主度階梯"]
+        mission["🛰️ 關鍵任務部署"]
+        loop["♻️ 現場 → 產品"]
+    end
+    py --> integ
+    llm --> agents
+    prompt --> agents
+    prompt --> rag
+    llm --> sec
+    write --> discover
+    write --> decomp
+    domain --> discover
+    integ --> prod
+    agents --> evals
+    rag --> evals
+    agents --> cost
+    sec --> comply
+    discover --> scope
+    decomp --> pilot
+    discover --> adopt
+    integ --> ontology
+    evals --> autonomy
+    prod --> mission
+    comply --> mission
+    pilot --> loop
+    adopt --> loop
+    class py,integ,prod,ontology eng
+    class llm,prompt,agents,rag,evals,cost,autonomy ai
+    class sec,comply,mission trust
+    class write,discover,decomp,scope,pilot,adopt,loop dlv
+    class domain dom
+    classDef eng fill:#DCE8F5,stroke:#2C5F8F,stroke-width:2px,color:#1E292D
+    classDef ai fill:#E8E0F5,stroke:#6A4C9C,stroke-width:2px,color:#1E292D
+    classDef trust fill:#F6DEDE,stroke:#A83636,stroke-width:2px,color:#1E292D
+    classDef dlv fill:#D8EFE5,stroke:#1D7356,stroke-width:2px,color:#1E292D
+    classDef dom fill:#F6E7CF,stroke:#B5700F,stroke-width:2px,color:#1E292D
+    style L1 fill:#F4F6F2,stroke:#9AA8A0
+    style L2 fill:#F4F6F2,stroke:#9AA8A0
+    style L3 fill:#F4F6F2,stroke:#9AA8A0
+    style L4 fill:#F4F6F2,stroke:#9AA8A0
+```
+
+<p align="center"><a href="https://osisdie.github.io/fde-atlas/"><img src="docs/assets/skill-map.png" alt="互動 FDE 技能地圖：選角色路線、點技能看細節" width="880"></a><br><sub>▶ <a href="https://osisdie.github.io/fde-atlas/">開啟互動地圖</a>：全部 35 項技能、角色路線、學習資源與進度追蹤（頁面可切中文）。</sub></p>
+
 ## 目錄
 
+- [一眼看懂技能地圖](#一眼看懂技能地圖)
 - [FDE 是什麼？](#fde-是什麼)
 - [一段話的洞見](#一段話的洞見)
 - [角色家族](#角色家族)
@@ -53,6 +134,37 @@
 完整論述（英文）：[docs/insights.md](docs/insights.md)
 
 ## 角色家族
+
+三個軸、五種專長。粗箭頭是該角色的主軸，虛線是很重要的第二軸。
+
+```mermaid
+flowchart LR
+    B(["🛠️ Build 實作"])
+    U(["🧭 Understand 理解"])
+    L(["🚀 Land 落地"])
+    FDE["FDE / FDSE<br/>Palantir「Delta」"]
+    AIE["FD AI 工程師<br/>Anthropic / OpenAI FDE"]
+    PM["FD PM"]
+    ST["Deployment Strategist<br/>Palantir「Echo」"]
+    SME["FD 領域專家"]
+    B ==> FDE
+    B ==> AIE
+    U ==> SME
+    L ==> ST
+    L ==> PM
+    L -.-> FDE
+    L -.-> AIE
+    U -.-> ST
+    U -.-> PM
+    class B,FDE,AIE eng
+    class U,SME dom
+    class L,PM,ST dlv
+    classDef eng fill:#DCE8F5,stroke:#2C5F8F,stroke-width:2px,color:#1E292D
+    classDef ai fill:#E8E0F5,stroke:#6A4C9C,stroke-width:2px,color:#1E292D
+    classDef trust fill:#F6DEDE,stroke:#A83636,stroke-width:2px,color:#1E292D
+    classDef dlv fill:#D8EFE5,stroke:#1D7356,stroke-width:2px,color:#1E292D
+    classDef dom fill:#F6E7CF,stroke:#B5700F,stroke-width:2px,color:#1E292D
+```
 
 | 角色 | 主軸 | 負責 | 常見職稱 |
 |---|---|---|---|
