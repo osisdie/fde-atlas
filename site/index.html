@@ -74,12 +74,10 @@ button{font:inherit;color:inherit}
 .k.l{background:var(--ink)} .k.lk{border-style:dashed;opacity:.5}
 
 .mapwrap{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
-#contours,#edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#contours path{fill:none;stroke:var(--contour);stroke-width:1.1}
-#edges path{fill:none;stroke:var(--muted);stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round;transition:stroke-opacity .2s}
-#edges path.hot{stroke:var(--marker);stroke-opacity:1;stroke-width:3;stroke-dasharray:none}
-#edges path.rt{stroke:var(--ink);stroke-opacity:.6;stroke-dasharray:none;stroke-width:1.8}
-#edges path.faint{stroke-opacity:.08}
+#edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#edges path{fill:none;stroke-linecap:round}
+#edges path.hot{stroke:var(--marker);stroke-width:3}
+#edges path.next{stroke:var(--muted);stroke-opacity:.6;stroke-width:1.6;stroke-dasharray:5 5}
 .grid{position:relative;display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));z-index:1}
 .ridge{grid-row:1;grid-column:2/6;align-self:end;position:relative;height:46px}
 .ridge svg{position:absolute;inset:0;width:100%;height:100%}
@@ -100,8 +98,7 @@ button{font:inherit;color:inherit}
 .wp.learned{border-color:var(--c)}
 .wp.learned .pin{background:var(--c)}
 .wp.learned .pin::after{content:"✓";position:absolute;right:-5px;bottom:-4px;width:17px;height:17px;border-radius:50%;background:var(--marker);color:#1E292D;font:700 11px/17px var(--body);text-align:center}
-.wp.locked .pin{border-style:dashed;filter:grayscale(.85);opacity:.6}
-.wp.locked .nm{color:var(--muted)}
+.wp.locked .pin{border-style:dashed}
 .wp.sel{border-color:var(--marker);box-shadow:0 0 0 3px var(--marker-soft)}
 .wp.chain{border-color:var(--marker)}
 .wp.off{opacity:.22}
@@ -245,7 +242,6 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:24px 0 48px;font
     </div>
 
     <div class="mapwrap" id="mapwrap">
-      <svg id="contours" aria-hidden="true"></svg>
       <svg id="edges" aria-hidden="true"></svg>
       <div class="grid" id="grid"></div>
       <div class="mlist" id="mlist"></div>
@@ -500,13 +496,13 @@ const I18N = {
     needs:'Learn these first', opens:'This opens up', core:'Core skill for', where:'Where to learn',
     mark:'Mark as learned', unmark:'Learned. Click to undo.', none:'Nothing. This is a starting point.', top:'Nothing. This is a top skill.',
     st_learned:'Learned', st_ready:'Ready to learn', st_locked:'Needs prerequisites', level:n=>`Level ${n}`,
-    showroute:'Show this route', build:'Build', underst:'Understand', land:'Land', cnt:(a,b)=>`${a}/${b} learned`},
+    showroute:'Show this route', hint:'Hover a skill to see its trail. Click it for details.', build:'Build', underst:'Understand', land:'Land', cnt:(a,b)=>`${a}/${b} learned`},
   zh:{lang:'EN', all:'全部', all_d:'全部 35 項技能',
     prog:(a,b)=>`已學會 ${a} / ${b}`, route:(r,n,m)=>`${r} 路線：${n} 項核心技能，已學會 ${m} 項。`,
     needs:'先學這些', opens:'學會後可以學', core:'核心角色', where:'去哪裡學',
     mark:'標記為已學會', unmark:'已學會（再按一次取消）', none:'沒有，這是起點。', top:'沒有，這是最高階技能。',
     st_learned:'已學會', st_ready:'可以學了', st_locked:'還缺前置技能', level:n=>`第 ${n} 級`,
-    showroute:'在地圖上看這條路線', build:'Build 實作', underst:'Understand 理解', land:'Land 落地', cnt:(a,b)=>`已學會 ${a}/${b}`,
+    showroute:'在地圖上看這條路線', hint:'滑鼠移到技能上看前後關係，點下去看細節。', build:'Build 實作', underst:'Understand 理解', land:'Land 落地', cnt:(a,b)=>`已學會 ${a}/${b}`,
     n_map:'地圖', n_roles:'角色', n_path:'路徑', n_jobs:'職缺', n_ins:'洞見',
     h1:'FDE 技能地圖',
     sub:'FDE 在客戶的世界裡把系統做出來。這裡是這份工作背後的 35 項技能，從第一次呼叫 API，到關鍵任務部署。',
@@ -537,11 +533,11 @@ const roleName=id=>{const r=ROLES.find(x=>x.id===id);return r?r[lang]:''};
 /* ============================================================ MAP */
 function wp(s){
   const chain = sel ? ancestors(sel) : null;
-  const cls = ['wp',status(s)];
+  const cls = ['wp', learned.size ? status(s) : 'fresh'];
   if(sel===s.id) cls.push('sel'); else if(chain && chain.has(s.id)) cls.push('chain');
   if(route && !s.roles.includes(route)) cls.push('off');
-  const st = T('st_'+status(s));
-  return `<button class="${cls.join(' ')}" data-id="${s.id}" style="--c:var(--${s.branch})" aria-label="${esc(nm(s))}, ${esc(st)}"><span class="pin" aria-hidden="true">${ICON[s.id]||'•'}</span><span class="nm">${esc(nm(s))}</span></button>`;
+  const st = learned.size ? ', '+T('st_'+status(s)) : '';
+  return `<button class="${cls.join(' ')}" data-id="${s.id}" style="--c:var(--${s.branch})" aria-label="${esc(nm(s))}${esc(st)}"><span class="pin" aria-hidden="true">${ICON[s.id]||'•'}</span><span class="nm">${esc(nm(s))}</span></button>`;
 }
 function renderMap(){
   let h=`<div class="ridge" aria-hidden="true"><svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path class="mt" d="M0,61 L0,56 L60,53 L120,55 L190,49 L250,51 L330,43 L400,45 L470,35 L530,38 L600,27 L660,30 L720,20 L780,23 L850,10 L900,14 L960,2 L1000,6 L1000,61 Z"/></svg></div>`;
@@ -558,42 +554,24 @@ function renderMap(){
     const open = openSet.size ? openSet.has(String(i)) : i===0;
     return `<details data-t="${i}" ${open?'open':''}><summary><span class="lvn">${i+1}</span><span><b>${esc(t[lang])}</b><small>${esc(t[lang+'_t'])}</small></span><span class="cnt">${T('cnt')(got,list.length)}</span></summary><div class="ml">${list.map(wp).join('')}</div></details>`;
   }).join('');
-  requestAnimationFrame(()=>{ drawEdges(); drawContours(); });
+  requestAnimationFrame(drawEdges);
 }
+let hover=null;
 function drawEdges(){
   const svg=$('#edges'), grid=$('#grid');
   if(getComputedStyle(grid).display==='none'){ svg.innerHTML=''; return; }
+  const focus = sel || hover;
+  if(!focus){ svg.innerHTML=''; return; }   // no lines unless a skill is hovered or opened
   const m=$('#mapwrap').getBoundingClientRect();
   svg.setAttribute('viewBox',`0 0 ${m.width} ${m.height}`);
-  const chain = sel ? new Set([...ancestors(sel),sel]) : null;
   const box=id=>grid.querySelector(`[data-id="${id}"]`).getBoundingClientRect();
-  let out='';
-  SKILLS.forEach(s=>s.req.forEach(r=>{
-    const a=box(r), b=box(s.id);
+  const line=(r,id,c)=>{ const a=box(r), b=box(id);
     const x1=a.right-m.left, y1=a.top+a.height/2-m.top, x2=b.left-m.left, y2=b.top+b.height/2-m.top, mx=(x1+x2)/2;
-    let c='';
-    if(chain && chain.has(s.id) && chain.has(r)) c='hot';
-    else if(route){ c = (s.roles.includes(route)&&byId[r].roles.includes(route)) ? 'rt' : 'faint'; }
-    else if(chain) c='faint';
-    out+=`<path class="${c}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
-  }));
-  // draw hot edges last so they sit on top
-  svg.innerHTML = out.split('<path').filter(Boolean).map(p=>'<path'+p).sort((p,q)=>(p.includes('"hot"')?1:0)-(q.includes('"hot"')?1:0)).join('');
-}
-function drawContours(){
-  const w=$('#mapwrap').clientWidth, h=$('#mapwrap').clientHeight, svg=$('#contours');
-  if(!w||!h) return;
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    return `<path class="${c}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`; };
   let out='';
-  for(let i=0;i<22;i++){
-    const base=(i+0.5)*h/22; let d='';
-    for(let x=0;x<=w;x+=24){
-      const k=x/w; // lines rise and bunch toward the right, like a slope
-      const y=base - k*k*h*0.18 + Math.sin(x/140+i*0.9)*10 + Math.sin(x/53+i*2.1)*4;
-      d+=(x?'L':'M')+x.toFixed(0)+','+y.toFixed(1);
-    }
-    out+=`<path d="${d}"/>`;
-  }
+  (kids[focus]||[]).forEach(k=>{ out+=line(focus,k,'next'); });          // what it unlocks
+  const chain = sel ? new Set([...ancestors(sel),sel]) : new Set([focus,...byId[focus].req]);
+  SKILLS.forEach(s=>{ if(chain.has(s.id)) s.req.forEach(r=>{ if(chain.has(r) && (sel || s.id===focus)) out+=line(r,s.id,'hot'); }); });
   svg.innerHTML=out;
 }
 
@@ -606,7 +584,7 @@ function renderBar(){
   $('#prog').textContent=T('prog')(learned.size,SKILLS.length);
   $('#fill').style.width=(learned.size/SKILLS.length*100)+'%';
   if(route){ const core=SKILLS.filter(s=>s.roles.includes(route)); $('#routeinfo').textContent=T('route')(roleName(route),core.length,core.filter(s=>learned.has(s.id)).length); }
-  else $('#routeinfo').textContent='';
+  else $('#routeinfo').textContent=T('hint');
 }
 function setRoute(r, scroll){
   route = r || null; renderRoutes(); renderBar(); renderMap();
@@ -685,8 +663,12 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape' && sel) closeDrawer
 $('#langBtn').onclick=()=>{ lang=lang==='en'?'zh':'en'; try{localStorage.setItem('fde-atlas-lang',lang)}catch(e){} applyLang(); };
 $('#themeBtn').onclick=()=>{ const r=document.documentElement, cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); r.dataset.theme=cur==='dark'?'light':'dark'; };
 $('#resetBtn').onclick=()=>{ learned.clear(); save(); renderMap(); renderBar(); renderDrawer(); };
-new ResizeObserver(()=>{ drawEdges(); drawContours(); }).observe($('#mapwrap'));
-if(document.fonts) document.fonts.ready.then(()=>{ drawEdges(); drawContours(); });
+new ResizeObserver(drawEdges).observe($('#mapwrap'));
+if(document.fonts) document.fonts.ready.then(drawEdges);
+const setHover=id=>{ if(id===hover) return; hover=id; if(!sel) drawEdges(); };
+$('#grid').addEventListener('mouseover',e=>{ const w=e.target.closest('[data-id]'); setHover(w?w.dataset.id:null); });
+$('#grid').addEventListener('mouseleave',()=>setHover(null));
+$('#grid').addEventListener('focusin',e=>{ const w=e.target.closest('[data-id]'); if(w) setHover(w.dataset.id); });
 applyLang();
 </script>
 </body>
