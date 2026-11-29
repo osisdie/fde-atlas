@@ -1,0 +1,127 @@
+<div align="center">
+
+# FDE Atlas
+
+**A field guide to Forward Deployed Engineering: tutorial, skill tree, roles, jobs, and where the role is heading (AI FDE, Palantir-style deployments).**
+
+**English** · [繁體中文](README.zh-TW.md)
+
+[🌳 Interactive Skill Tree](https://osisdie.github.io/fde-atlas/) · [Learning Path](docs/learning-path.md) · [Roles](docs/roles.md) · [Jobs (2026-11)](docs/jobs-2026-11.md) · [Insights](docs/insights.md)
+
+</div>
+
+---
+
+## Contents
+
+- [What is an FDE?](#what-is-an-fde)
+- [The one-paragraph insight](#the-one-paragraph-insight)
+- [The role family](#the-role-family)
+- [Skill tree (4 tiers × 5 branches)](#skill-tree)
+- [Learning path](#learning-path)
+- [Reference curricula](#reference-curricula)
+- [Job market snapshot (Nov 2026)](#job-market-snapshot-nov-2026)
+- [Repo layout](#repo-layout)
+- [Contributing](#contributing) · [License](#license)
+
+## What is an FDE?
+
+A **Forward Deployed Engineer** is a software engineer who works *inside the customer's environment*. They turn a general platform (Palantir Foundry/AIP, Claude, GPT, Databricks…) into a working production system that solves one customer's real problem. Then they feed what they learned back into the product.
+
+| | Software Engineer | Solutions Architect / SE | **FDE** |
+|---|---|---|---|
+| Writes production code | ✅ | rarely | ✅ (in the customer's stack) |
+| Talks to customers | rarely | ✅ (pre-sale) | ✅ (pre- *and* post-sale, daily) |
+| Owns business outcome | ❌ | partly | ✅ (adoption, ROI) |
+| Success metric | shipped features | closed deals | **workloads in production + measured value** |
+
+Palantir created the role in the 2010s (FDSE, nicknamed "Delta"). Frontier AI labs brought it back from 2024 to 2026: LLM apps are non-deterministic and need a lot of context, so every enterprise deployment needs someone who can build, evaluate, and drive adoption on site.
+
+## The one-paragraph insight
+
+> **Model capability is growing faster than enterprises can absorb it. FDEs are the people who close that gap.** The role is a bundle of three axes: **Build** (engineering), **Understand** (domain), **Land** (delivery and adoption). The market is now splitting that bundle into separate titles (FDE, FD AI Engineer, FD PM, Deployment Strategist, FD SME). Official paths mostly teach *Build*: about 85% of Anthropic's Claude FDE path is tooling, and only about 100 minutes cover delivery. Interviews and real engagements mostly test *Understand* and *Land*: decomposition, evals as the contract with the customer, security reviews, cost, and stakeholder pressure. **Put your extra effort there.** Pick one axis as your primary, be credible on a second, and choose employers where field work feeds back into the product. Otherwise "FDE" can quietly become unscalable services work.
+
+Full write-up: [docs/insights.md](docs/insights.md)
+
+## The role family
+
+| Role | Primary axis | Owns | Typical titles |
+|---|---|---|---|
+| **Forward Deployed Engineer (FDE / FDSE)** | Build | Technical execution on site, integrations, prod hardening | FDE, FDSE (Palantir "Delta"), Customer Engineer |
+| **Forward Deployed AI Engineer** | Build (LLM-specific) | Agents, RAG, evals, prompt/context engineering, cost | FDE – Applied AI (Anthropic), FDE (OpenAI), AI Deployment Engineer |
+| **Forward Deployed PM (FDPM)** | Land | Use-case selection, success metrics, roadmap feedback loop | Forward Deployed PM, FD AI PM |
+| **Deployment Strategist** | Land + Understand | The "why/what", adoption, exec relationship | Deployment Strategist (Palantir "Echo"), Technical Deployment Lead (Anthropic) |
+| **Forward Deployed SME** | Understand | Domain workflows, ground-truth labels, eval rubrics, compliance | Domain Expert, Clinical/Finance/Legal AI Specialist (titles vary) |
+
+Details, day-in-the-life notes, and interview formats: [docs/roles.md](docs/roles.md)
+
+## Skill tree
+
+**▶ [Open the interactive skill tree](https://osisdie.github.io/fde-atlas/)** (or open `site/index.html` locally). It covers 35 skills in 4 tiers, with role filters, prerequisite links, curated resources, and progress tracking saved in your browser.
+
+| Tier | Theme | Example skills |
+|---|---|---|
+| **T1 Foundations** | Can build and communicate | Python & APIs, SQL, LLM fundamentals, prompt/context engineering, technical writing, domain fluency |
+| **T2 Builder** | Can build an AI system | Tool use, RAG & hybrid retrieval, agents, MCP, enterprise integration, discovery, decomposition, security basics |
+| **T3 Deployer (FDE)** | Can land it at a customer | Evals, prod hardening, cost engineering, scoping & baselines, pilot design, adoption, ROI, compliance |
+| **T4 Advanced AI FDE** | Can run mission-critical programs | Ontology / semantic layer (Palantir-style), multi-agent autonomy ladder, mission-critical (gov/air-gapped) deployments, field → product loop |
+
+## Learning path
+
+A 6-stage path that combines the [Anthropic Claude FDE path](docs/curricula.md#anthropic-claude-fde-path) (tooling plus delivery) with the [Interview Kickstart FDE program](docs/curricula.md#interview-kickstart-fde-program) (23-week build plus interview prep), and adds the gaps both leave open.
+
+1. **Foundations**: LLM capabilities and limits, Python/API, prompt and context engineering
+2. **Build**: tool use, RAG, agents, MCP, AI-assisted coding
+3. **Prove**: evals, observability, safety, cost
+4. **Land**: discovery, scoping, SoW, pilot, baseline, adoption, ROI
+5. **Harden**: security review, compliance, RBAC, multi-tenant, handover
+6. **Advance**: ontology-driven AI (Palantir AIP-style), autonomy ladder, field → product
+
+Each stage has goals, resources, and a portfolio project: [docs/learning-path.md](docs/learning-path.md)
+
+## Reference curricula
+
+| | Anthropic · Claude FDE path | Interview Kickstart · FDE program |
+|---|---|---|
+| Access | Claude Partner Network members (most courses also free on Anthropic Academy) | Paid, live cohort |
+| Length | ~11 courses, ~9.5 h self-paced | 23 weeks, ~10–14 h/week |
+| Focus | Claude platform, Claude Code, MCP, Skills, **plus 2 delivery courses** | Agentic AI engineering → FDE delivery → 6 weeks interview prep |
+| Leads to | Claude Certified Developer – Foundations exam | Portfolio and capstone (7 enterprise engagement options) |
+| Gap | Evals, security, cost, timed case rounds | Vendor-neutral and broad, so less depth on any one platform |
+
+Full breakdown: [docs/curricula.md](docs/curricula.md)
+
+## Job market snapshot (Nov 2026)
+
+- **Volume:** aggregators count about **1.2k open FDE roles at about 480 companies** (late Nov 2026). The most active hirers are OpenAI, Palantir, Databricks, Deloitte, and Scale AI.
+- **Pay (US, posted base ranges):** Anthropic $200K–$320K · OpenAI $185K–$300K+ · Scale AI $184K–$293K · Ramp $189K–$330K · Glean $160K–$270K · Palantir FDSE $135K–$200K (plus RSUs). Medians: about $185K base, about $225K TC.
+- **FD PM:** $150K–$255K in posted ranges. **Deployment Strategist:** about $110K–$190K.
+
+Sources, caveats, and per-role tables: [docs/jobs-2026-11.md](docs/jobs-2026-11.md) · Interview formats: [docs/interview.md](docs/interview.md)
+
+## Repo layout
+
+```
+fde-atlas/
+├── README.md / README.zh-TW.md   # this page (EN / 繁中)
+├── site/index.html               # interactive skill tree (single file, GitHub Pages)
+├── docs/
+│   ├── learning-path.md          # 6-stage path + portfolio projects
+│   ├── roles.md                  # FDE / FD AI Eng / FDPM / Strategist / SME
+│   ├── curricula.md              # Anthropic path vs Interview Kickstart, gap analysis
+│   ├── jobs-2026-11.md           # market snapshot with sources
+│   ├── interview.md              # decomposition, case, system design, behavioral
+│   ├── resources.md              # curated links
+│   └── insights.md               # the long-form take
+└── .github/workflows/pages.yml   # deploys site/ to GitHub Pages
+```
+
+## Contributing
+
+PRs welcome, especially new job snapshots, interview reports, Chinese translations of the docs, and new skill nodes. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Content: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code (`site/`, workflows): MIT. See [LICENSE](LICENSE).
+
+> This repo isn't affiliated with Anthropic, Palantir, Interview Kickstart, or any employer listed here. Course outlines are summarized from public pages and secondary write-ups as of 2026-11-29 and may change.
