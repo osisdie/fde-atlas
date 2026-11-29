@@ -2,6 +2,15 @@
 
 # FDE Atlas
 
+[![Deploy Pages](https://github.com/osisdie/fde-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/osisdie/fde-atlas/actions/workflows/pages.yml)
+[![Skill Tree](https://img.shields.io/badge/skill_tree-live-2ea44f?logo=githubpages&logoColor=white)](https://osisdie.github.io/fde-atlas/)
+[![Content: CC BY 4.0](https://img.shields.io/badge/content-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Languages](https://img.shields.io/badge/lang-EN_%7C_%E7%B9%81%E4%B8%AD-orange.svg)](README.zh-TW.md)
+[![Updated](https://img.shields.io/badge/updated-2026--11-informational.svg)](docs/jobs-2026-11.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![GitHub stars](https://img.shields.io/github/stars/osisdie/fde-atlas?style=social)](https://github.com/osisdie/fde-atlas/stargazers)
+
 **A field guide to Forward Deployed Engineering: tutorial, skill tree, roles, jobs, and where the role is heading (AI FDE, Palantir-style deployments).**
 
 **English** · [繁體中文](README.zh-TW.md)
