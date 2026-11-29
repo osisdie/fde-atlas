@@ -3,237 +3,310 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FDE Skill Tree</title>
-<meta name="description" content="Interactive skill tree for Forward Deployed Engineers (FDE, FD AI Engineer, FD PM, Deployment Strategist, FD SME): 35 skills, 4 tiers, role filters, resources, job market and insights. EN / 繁中.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+<title>FDE Skill Map</title>
+<meta name="description" content="Interactive skill map for Forward Deployed Engineers: 35 skills, 4 levels, 5 roles (FDE, FD AI Engineer, FD PM, Deployment Strategist, FD SME). EN / 繁中.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M5 90 L35 40 L50 60 L70 20 L95 90 Z' fill='%232C5F8F'/><circle cx='70' cy='20' r='9' fill='%23E9A70A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f6f2; --surface:#ffffff; --surface2:#efede6; --text:#1d1d1b; --muted:#6b6a63; --line:#d9d6cc;
-  --accent:#c2410c; --accent-soft:#fde6d8;
-  --eng:#2563eb; --ai:#7c3aed; --trust:#b91c1c; --dlv:#0f766e; --dom:#b45309;
-  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.05);
+  --paper:#EDF0EA; --surface:#F8FAF6; --ink:#1E292D; --muted:#5B6866; --line:#CBD4CC; --contour:#C2CDC3;
+  --marker:#E9A70A; --marker-soft:#F7E3A6;
+  --eng:#2C5F8F; --ai:#6A4C9C; --trust:#A83636; --dlv:#1D7356; --dom:#B5700F;
+  --display:"Barlow Condensed","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Barlow","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#141413; --surface:#1e1e1c; --surface2:#2a2a27; --text:#ecebe6; --muted:#a3a299; --line:#3a3935;
-    --accent:#fb923c; --accent-soft:#3b2416;
-    --eng:#60a5fa; --ai:#a78bfa; --trust:#f87171; --dlv:#2dd4bf; --dom:#fbbf24;
-    --shadow:0 1px 2px rgba(0,0,0,.4);
+    --paper:#121A1D; --surface:#1A2428; --ink:#E4EAE6; --muted:#97A5A1; --line:#2E3B3F; --contour:#22302F;
+    --marker:#F2B829; --marker-soft:#4A3B10;
+    --eng:#6EA4D8; --ai:#A88BDB; --trust:#E07070; --dlv:#4CC195; --dom:#E3A548;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#141413; --surface:#1e1e1c; --surface2:#2a2a27; --text:#ecebe6; --muted:#a3a299; --line:#3a3935;
-  --accent:#fb923c; --accent-soft:#3b2416;
-  --eng:#60a5fa; --ai:#a78bfa; --trust:#f87171; --dlv:#2dd4bf; --dom:#fbbf24;
-  --shadow:0 1px 2px rgba(0,0,0,.4);
+  --paper:#121A1D; --surface:#1A2428; --ink:#E4EAE6; --muted:#97A5A1; --line:#2E3B3F; --contour:#22302F;
+  --marker:#F2B829; --marker-soft:#4A3B10;
+  --eng:#6EA4D8; --ai:#A88BDB; --trust:#E07070; --dlv:#4CC195; --dom:#E3A548;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-a{color:var(--accent)}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{max-width:1360px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.brand{font-weight:700;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
-.brand small{color:var(--muted);font-weight:500;margin-left:6px}
-nav.toc{display:flex;gap:4px;flex-wrap:wrap}
-nav.toc a{color:var(--text);text-decoration:none;padding:4px 10px;border-radius:999px;font-size:13px}
-nav.toc a:hover{background:var(--surface2)}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
-.btn:hover{border-color:var(--accent)}
-main{max-width:1360px;margin:0 auto;padding:16px}
-section{margin:28px 0 48px}
-h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:12px 0 8px;letter-spacing:-.02em}
-h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
-.lede{color:var(--muted);max-width:820px;margin:0 0 4px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.axes .card{padding:14px 16px}
-.axes b{display:block;font-size:17px}
-.axes span{color:var(--muted);font-size:14px}
-@media (max-width:720px){.axes{grid-template-columns:1fr}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--marker);text-decoration-thickness:2px;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px}
 
-/* tree */
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.controls .sp{flex:1}
-.progress{font-size:13px;color:var(--muted)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:8px}
-.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.treewrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
-@media (max-width:980px){.treewrap{grid-template-columns:1fr}}
-.treebox{overflow-x:auto;padding:8px 4px}
-svg#tree{display:block;width:100%;height:auto;min-width:780px}
-svg .lane-bg{fill:var(--surface2);opacity:.55}
-svg .lane-label{font-size:12px;font-weight:700;fill:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-svg .tier-label{font-size:12px;font-weight:700;fill:var(--muted)}
-svg .edge{fill:none;stroke:var(--line);stroke-width:1.4;transition:opacity .2s,stroke .2s}
-svg .edge.hl{stroke:var(--accent);stroke-width:2.2}
-svg .node{cursor:pointer;transition:opacity .2s}
-svg .node rect{fill:var(--surface);stroke-width:1.6}
-svg .node.locked rect{stroke-dasharray:4 3}
-svg .node.owned rect{fill-opacity:1}
-svg .node text{font-size:12.5px;fill:var(--text);pointer-events:none}
-svg .node.owned text{fill:var(--bg);font-weight:600}
-svg .node.sel rect{stroke-width:3.2}
-svg .node:focus{outline:none}
-svg .node:focus-visible rect{stroke-width:3.2;stroke:var(--accent)!important}
-svg .dim{opacity:.18}
-.panel{position:sticky;top:72px;padding:16px;min-height:200px}
-.panel h3{margin:0 0 2px;font-size:18px}
-.panel .meta{font-size:12.5px;color:var(--muted);margin-bottom:10px}
-.panel p{margin:0 0 12px}
-.panel h4{margin:12px 0 4px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.panel ul{margin:0;padding-left:18px}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:0 4px 4px 0;cursor:pointer;background:var(--surface);color:var(--text)}
-.own{display:flex;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
-.hint{color:var(--muted);font-size:14px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.logo{font:700 22px/1 var(--display);letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo svg{width:26px;height:26px}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:500;font-size:15px}
+.nav a:hover{background:var(--surface)}
+.tbtn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 11px;cursor:pointer;font-size:14px;font-weight:600}
+.tbtn:hover{border-color:var(--ink)}
 
-/* roles */
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.dots{white-space:nowrap;letter-spacing:2px;color:var(--accent)}
+/* hero */
+.hero{padding:36px 0 10px}
+.hero h1{font:700 clamp(46px,7vw,92px)/.92 var(--display);letter-spacing:-.01em;margin:0 0 16px}
+.hero p{font-size:clamp(17px,1.8vw,20px);max-width:60ch;margin:0;color:var(--muted)}
+.routes{margin-top:26px}
+.routes h2{font:600 20px/1.2 var(--display);margin:0 0 10px;letter-spacing:.01em}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px}
+.rbtn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;cursor:pointer;min-width:150px}
+.rbtn b{font:600 18px/1.15 var(--display);letter-spacing:.01em}
+.rbtn small{font-size:13px;color:var(--muted)}
+.rbtn:hover{border-color:var(--ink)}
+.rbtn[aria-pressed="true"]{border-color:var(--marker);background:var(--marker-soft);box-shadow:inset 0 0 0 1.5px var(--marker)}
 
-/* path */
-.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;counter-reset:st}
-.stage{padding:14px 16px}
-.stage b{display:block}
-.stage b::before{counter-increment:st;content:counter(st) " · ";color:var(--accent)}
-.stage span{font-size:13.5px;color:var(--muted)}
+/* map */
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:22px 0 12px;font-size:15px}
+.meter{display:flex;align-items:center;gap:10px}
+.meter .track{width:140px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;background:var(--marker);transition:width .35s}
+.routeinfo{color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer;color:var(--muted);font-size:14px}
+.keys{display:flex;gap:16px;margin-left:auto;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.k{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.k.l{background:var(--ink)} .k.lk{border-style:dashed;opacity:.5}
 
-/* jobs */
-.pay{padding:16px}
-.payrow{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}
-.payrow .track{position:relative;height:18px;background:var(--surface2);border-radius:4px}
-.payrow .rng{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:4px;opacity:.85}
-.payrow .rng.pm{background:var(--dlv)} .payrow .rng.st{background:var(--dom)}
-.payrow .lab{position:absolute;top:-1px;font-size:11.5px;white-space:nowrap;color:var(--text)}
-.axis{display:grid;grid-template-columns:190px 1fr;gap:10px;font-size:11.5px;color:var(--muted)}
-.axis div:last-child{display:flex;justify-content:space-between}
-@media (max-width:600px){.payrow,.axis{grid-template-columns:110px 1fr}}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
-.stat{padding:12px 14px}
-.stat b{font-size:clamp(17px,4.6vw,24px);display:block;letter-spacing:-.02em;line-height:1.25}
-.stat span{font-size:13px;color:var(--muted)}
-.note{font-size:12.5px;color:var(--muted)}
+.mapwrap{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+#contours,#edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#contours path{fill:none;stroke:var(--contour);stroke-width:1.1}
+#edges path{fill:none;stroke:var(--muted);stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round;transition:stroke-opacity .2s}
+#edges path.hot{stroke:var(--marker);stroke-opacity:1;stroke-width:3;stroke-dasharray:none}
+#edges path.rt{stroke:var(--ink);stroke-opacity:.6;stroke-dasharray:none;stroke-width:1.8}
+#edges path.faint{stroke-opacity:.08}
+.grid{position:relative;display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));z-index:1}
+.ridge{grid-row:1;grid-column:2/6;align-self:end;position:relative;height:46px}
+.ridge svg{position:absolute;inset:0;width:100%;height:100%}
+.ridge .mt{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.lvl{grid-row:1;position:relative;z-index:1;padding:18px 16px 58px;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.lvn{font:700 46px/.85 var(--display);color:var(--ink)}
+.lvl b{display:block;font:700 22px/1.05 var(--display);letter-spacing:.01em}
+.lvl small{display:block;font-size:13.5px;color:var(--muted);line-height:1.3;margin-top:3px}
+.lane{display:flex;align-items:center;gap:8px;padding:12px 14px;font:600 18px/1.1 var(--display);letter-spacing:.01em;border-top:1px solid var(--line);color:var(--c);position:relative}
+.lane::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+.lane .li{font-size:20px}
+.cell{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:14px 16px;border-top:1px solid var(--line)}
 
-/* insight */
-.insights{display:grid;gap:12px}
-.ins{padding:14px 16px;border-left:4px solid var(--accent)}
-.ins b{display:block;margin-bottom:2px}
-blockquote{margin:0;padding:16px 18px;font-size:16.5px;line-height:1.6}
-@media (max-width:720px){
-  header.top{position:static}
-  nav.toc{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}
-  html{scroll-padding-top:8px}
-  .panel{position:static}
-  #rolesTable thead{display:none}
-  #rolesTable,#rolesTable tbody,#rolesTable tr,#rolesTable td{display:block;width:100%}
-  #rolesTable tr{padding:10px 12px;border-bottom:1px solid var(--line)}
-  #rolesTable td{border:0;padding:3px 0}
-  #rolesTable td[data-l]::before{content:attr(data-l);display:inline-block;min-width:96px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.wp{display:flex;align-items:center;gap:10px;width:100%;max-width:270px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px 5px 5px;cursor:pointer;text-align:left;transition:opacity .2s,border-color .15s,transform .15s}
+.wp:hover{border-color:var(--c);transform:translateX(2px)}
+.pin{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;border:2px solid var(--c);background:var(--surface);position:relative}
+.nm{font-weight:600;font-size:15px;line-height:1.2}
+.wp.learned{border-color:var(--c)}
+.wp.learned .pin{background:var(--c)}
+.wp.learned .pin::after{content:"✓";position:absolute;right:-5px;bottom:-4px;width:17px;height:17px;border-radius:50%;background:var(--marker);color:#1E292D;font:700 11px/17px var(--body);text-align:center}
+.wp.locked .pin{border-style:dashed;filter:grayscale(.85);opacity:.6}
+.wp.locked .nm{color:var(--muted)}
+.wp.sel{border-color:var(--marker);box-shadow:0 0 0 3px var(--marker-soft)}
+.wp.chain{border-color:var(--marker)}
+.wp.off{opacity:.22}
+.wp.off:hover{opacity:.7}
+
+/* mobile list */
+.mlist{display:none}
+@media (max-width:860px){
+  .grid,#edges{display:none}
+  .mlist{display:block;position:relative;z-index:1}
+  .mlist details{border-top:1px solid var(--line)}
+  .mlist details:first-child{border-top:0}
+  .mlist summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+  .mlist summary::-webkit-details-marker{display:none}
+  .mlist summary .lvn{font-size:40px}
+  .mlist summary b{font:700 21px/1.1 var(--display);display:block}
+  .mlist summary small{color:var(--muted);font-size:14px}
+  .mlist summary .cnt{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+  .mlist .ml{display:grid;gap:8px;padding:0 16px 16px}
+  .mlist .wp{max-width:none}
+  .keys{margin-left:0}
 }
-@media (max-width:600px){.axis span:nth-child(even){visibility:hidden}}
-footer{max-width:1360px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,16,18,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--surface);border-left:1px solid var(--line);z-index:50;transform:translateX(102%);transition:transform .28s ease;overflow-y:auto;padding:22px 26px 32px;box-shadow:-12px 0 40px rgba(0,0,0,.12)}
+.drawer.on{transform:none}
+@media (max-width:860px){
+  .drawer{top:auto;left:0;width:100%;max-height:86vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(102%)}
+}
+.dclose{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:18px}
+.dhead{display:flex;gap:14px;align-items:center;margin:4px 40px 14px 0}
+.dhead .pin{width:58px;height:58px;font-size:28px}
+.dhead h3{font:700 30px/1.02 var(--display);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+button.chip{cursor:pointer} button.chip:hover{border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ddesc{font-size:17.5px;line-height:1.6;margin:16px 0 6px}
+.drawer h4{font:600 17px/1.2 var(--display);letter-spacing:.01em;margin:20px 0 8px;color:var(--muted)}
+.drawer ul{margin:0;padding-left:20px}
+.drawer li{margin:4px 0}
+.learn{margin-top:24px;width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;font-size:16px;cursor:pointer}
+.learn.done{background:var(--marker-soft);color:var(--ink);border-color:var(--marker)}
+.muted{color:var(--muted)}
+
+/* sections */
+section.sec{padding:64px 0 8px}
+.sec h2{font:700 clamp(34px,4.4vw,52px)/1 var(--display);margin:0 0 8px;letter-spacing:-.005em}
+.sec .lead{color:var(--muted);font-size:18px;max-width:62ch;margin:0 0 24px}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.role{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.role b{font:700 24px/1.05 var(--display)}
+.role p{margin:0;font-size:15px;color:var(--muted);flex:1}
+.axbar{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;font-size:13.5px}
+.axbar i{display:block;height:7px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.axbar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ink);border-radius:4px}
+.role .pay{font-weight:600;font-size:15px}
+.role button{align-self:flex-start;border:1.5px solid var(--ink);background:none;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.role button:hover{background:var(--ink);color:var(--paper)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:24px;right:24px;top:23px;border-top:2px dashed var(--muted);opacity:.5}
+.steps li{position:relative;padding:0 14px 0 0;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);font:700 24px/1 var(--display);margin-bottom:12px;position:relative}
+.steps li:last-child::before{background:var(--marker);border-color:var(--marker);color:#1E292D}
+.steps b{display:block;font:700 22px/1.1 var(--display);margin-bottom:4px}
+.steps span{font-size:15px;color:var(--muted)}
+@media (max-width:900px){.steps{grid-template-columns:1fr;gap:18px}.steps::before{left:23px;right:auto;top:24px;bottom:24px;border-top:0;border-left:2px dashed var(--muted)}.steps li{display:grid;grid-template-columns:48px 1fr;column-gap:14px}.steps li::before{grid-row:1/3;margin:0}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:28px}
+.stat{padding:16px 16px 16px 0}
+.stat b{display:block;font:700 clamp(30px,3.6vw,46px)/1 var(--display)}
+.stat span{font-size:14.5px;color:var(--muted)}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.payrow{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center;margin:9px 0;font-size:15px}
+.payrow .tr{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%)}
+.payrow .rg{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--eng)}
+.payrow .rg.lf span{left:auto;right:calc(100% + 8px)}
+.payrow .rg.pm{background:var(--dlv)} .payrow .rg.st{background:var(--dom)}
+.payrow .rg span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);white-space:nowrap}
+.paxis{display:grid;grid-template-columns:230px 1fr;gap:14px;font-size:13px;color:var(--muted)}
+.paxis div:last-child{display:flex;justify-content:space-between}
+@media (max-width:640px){.payrow,.paxis{grid-template-columns:1fr}.paxis div:first-child{display:none}.payrow{gap:4px}.payrow .rg span{display:none}}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.quote{font:600 clamp(24px,2.8vw,34px)/1.22 var(--display);max-width:34ch;margin:0 0 26px;padding-left:20px;border-left:5px solid var(--marker)}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:baseline;padding:16px 0;font:600 21px/1.25 var(--display);letter-spacing:.005em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";margin-left:auto;font:400 26px/1 var(--body);color:var(--muted)}
+.acc details[open] summary::after{content:"−"}
+.acc details p{margin:0 0 18px;max-width:70ch;font-size:16.5px}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color:var(--muted)}
+@media (max-width:860px){
+  .top{position:static}
+  .top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:8px 12px}
+  .nav{order:3;width:100%;margin:0;overflow-x:auto}
+  .wrap{padding:0 16px}
+  .hero{padding-top:28px}
+  .rbtn{min-width:0;flex:1 1 140px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="bar">
-    <div class="brand">🌳 FDE Atlas <small data-i18n="sub">Skill Tree</small></div>
-    <nav class="toc" aria-label="Table of contents">
-      <a href="#tree-sec" data-i18n="t_tree">Skill tree</a>
-      <a href="#roles-sec" data-i18n="t_roles">Roles</a>
-      <a href="#path-sec" data-i18n="t_path">Path</a>
-      <a href="#jobs-sec" data-i18n="n_jobs">Jobs</a>
-      <a href="#insight-sec" data-i18n="t_ins">Insight</a>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M5 90 L35 40 L50 60 L70 20 L95 90 Z" fill="var(--eng)"/><circle cx="70" cy="20" r="10" fill="var(--marker)"/></svg>FDE Atlas</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#map" data-i18n="n_map">Map</a>
+      <a href="#roles" data-i18n="n_roles">Roles</a>
+      <a href="#path" data-i18n="n_path">Path</a>
+      <a href="#jobs" data-i18n="n_jobs">Jobs</a>
+      <a href="#insights" data-i18n="n_ins">Insights</a>
     </nav>
-    <button class="btn" id="langBtn" aria-label="Switch language">中文</button>
-    <button class="btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="tbtn" id="langBtn">中文</button>
+    <button class="tbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
   </div>
 </header>
 
-<main>
-  <section id="intro" style="margin-top:8px">
-    <h1 data-i18n="h1">Forward Deployed Engineering, as a skill tree</h1>
-    <p class="lede" data-i18n="lede">An FDE turns a general platform into a production system inside one customer's world. The role combines three axes, and the market increasingly hires for them separately.</p>
-    <div class="axes">
-      <div class="card"><b data-i18n="ax1">🛠 Build</b><span data-i18n="ax1d">Make it work, reliably, in their stack: agents, RAG, integration, evals.</span></div>
-      <div class="card"><b data-i18n="ax2">🧭 Understand</b><span data-i18n="ax2d">Know what "good" means in this domain: workflows, ground truth, compliance.</span></div>
-      <div class="card"><b data-i18n="ax3">🚀 Land</b><span data-i18n="ax3d">Get it used and prove value: discovery, baseline, pilot, adoption, ROI.</span></div>
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <h1 data-i18n="h1">The FDE skill map</h1>
+      <p data-i18n="sub">Forward deployed engineers build inside the customer's world. These are the 35 skills behind that job, from your first API call to mission-critical deployments.</p>
+      <div class="routes" id="map">
+        <h2 data-i18n="pick">Pick a route</h2>
+        <div class="rbtns" id="routes"></div>
+      </div>
+    </section>
+
+    <div class="mapbar">
+      <div class="meter"><div class="track"><div class="fill" id="fill"></div></div><span id="prog"></span></div>
+      <span class="routeinfo" id="routeinfo"></span>
+      <button class="linkbtn" id="resetBtn" data-i18n="reset">Clear my progress</button>
+      <div class="keys">
+        <span><i class="k l"></i><span data-i18n="k1">Learned</span></span>
+        <span><i class="k"></i><span data-i18n="k2">Ready to learn</span></span>
+        <span><i class="k lk"></i><span data-i18n="k3">Needs prerequisites</span></span>
+      </div>
     </div>
-  </section>
 
-  <section id="tree-sec">
-    <h2 data-i18n="t_tree">Skill tree</h2>
-    <p class="lede" data-i18n="tree_lede">Columns are tiers, lanes are branches. Click a skill for details and resources. Mark what you already have, and the skills you can learn next get a solid border.</p>
-    <div class="controls" role="toolbar" aria-label="Role filter">
-      <span class="note" data-i18n="filter">Highlight role:</span>
-      <span id="roleChips" style="display:contents"></span>
-      <span class="sp"></span>
-      <span class="progress" id="progress"></span>
-      <button class="btn" id="resetBtn" data-i18n="reset">Reset progress</button>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="contours" aria-hidden="true"></svg>
+      <svg id="edges" aria-hidden="true"></svg>
+      <div class="grid" id="grid"></div>
+      <div class="mlist" id="mlist"></div>
     </div>
-    <div class="legend" id="legend"></div>
-    <div class="treewrap">
-      <div class="card treebox"><svg id="tree" role="img" aria-label="FDE skill tree"></svg></div>
-      <aside class="card panel" id="panel" aria-live="polite"></aside>
-    </div>
-  </section>
 
-  <section id="roles-sec">
-    <h2 data-i18n="t_roles">Roles</h2>
-    <p class="lede" data-i18n="roles_lede">Same family, different primary axis. Click a role to highlight its core skills in the tree.</p>
-    <div class="card tablewrap"><table id="rolesTable"></table></div>
-  </section>
+    <section class="sec" id="roles">
+      <h2 data-i18n="n_roles">Roles</h2>
+      <p class="lead" data-i18n="roles_lead">One job family, five specialties. Each leans on a different mix of building, domain understanding, and landing the work with the customer.</p>
+      <div class="roles" id="roleCards"></div>
+    </section>
 
-  <section id="path-sec">
-    <h2 data-i18n="t_path">Learning path</h2>
-    <p class="lede" data-i18n="path_lede">Six stages. By stage 4 you have an interview-grade portfolio: an agent, an eval suite, and a written pilot plan with a baseline.</p>
-    <div class="stages" id="stages"></div>
-  </section>
+    <section class="sec" id="path">
+      <h2 data-i18n="path_h">Learning path</h2>
+      <p class="lead" data-i18n="path_lead">Six stages. After stage 4 you have something to show in interviews: an agent, an eval suite, and a written pilot plan with a baseline.</p>
+      <ol class="steps" id="steps"></ol>
+    </section>
 
-  <section id="jobs-sec">
-    <h2 data-i18n="t_jobs">Job market · Nov 2026</h2>
-    <div class="stats" id="stats"></div>
-    <div class="card pay">
-      <div id="payRows"></div>
-      <div class="axis"><div></div><div><span>$100K</span><span>$150K</span><span>$200K</span><span>$250K</span><span>$300K</span><span>$350K</span></div></div>
-      <p class="note" data-i18n="paynote" style="margin:10px 0 0">Posted US base ranges from individual postings and aggregators. They conflict and change weekly, so verify on careers pages. Sources are in docs/jobs-2026-11.md.</p>
-    </div>
-  </section>
+    <section class="sec" id="jobs">
+      <h2 data-i18n="jobs_h">The job market, November 2026</h2>
+      <div class="stats" id="stats"></div>
+      <div id="pay"></div>
+      <div class="paxis"><div></div><div><span>$100K</span><span>$150K</span><span>$200K</span><span>$250K</span><span>$300K</span><span>$350K</span></div></div>
+      <p class="note" data-i18n="paynote">Posted US base salary ranges from job listings and aggregators. Sources disagree and listings change weekly, so check the company's careers page. Sources are listed in docs/jobs-2026-11.md.</p>
+    </section>
 
-  <section id="insight-sec">
-    <h2 data-i18n="t_ins">Insight</h2>
-    <div class="card"><blockquote data-i18n="quote">Model capability is growing faster than enterprises can absorb it, and FDEs close that gap. Courses mostly teach Build. Interviews and real engagements test Understand and Land. Put your extra effort there.</blockquote></div>
-    <div class="insights" id="insights" style="margin-top:12px"></div>
-  </section>
+    <section class="sec" id="insights">
+      <h2 data-i18n="n_ins">Insights</h2>
+      <p class="quote" data-i18n="quote">Courses mostly teach you to build. Interviews and real customers test whether you understand their domain and can get the work adopted.</p>
+      <div class="acc" id="acc"></div>
+    </section>
+
+    <footer>
+      <span data-i18n="foot">FDE Atlas. Content CC BY 4.0, code MIT. Snapshot from 2026-11-29. Not affiliated with any company named here.</span>
+      <a href="https://github.com/osisdie/fde-atlas">GitHub</a>
+    </footer>
+  </div>
 </main>
 
-<footer>
-  <span data-i18n="foot">FDE Atlas · content CC BY 4.0, code MIT · snapshot 2026-11-29 · not affiliated with any company named.</span>
-  · <a href="https://github.com/osisdie/fde-atlas">GitHub</a>
-</footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <button class="dclose" id="dclose" aria-label="Close">✕</button>
+  <div id="dbody"></div>
+</aside>
 
 <script>
 /* ============================================================
    DATA: edit here to add skills. Branch: eng | ai | trust | dlv | dom
-   roles: fde (FDE) · ai (FD AI Eng) · pm (FD PM) · strat (Deployment Strategist) · sme (FD SME)
+   roles: fde · ai · pm · strat · sme
    ============================================================ */
 const BRANCHES = [
-  {id:'eng',   en:'Engineering', zh:'工程'},
-  {id:'ai',    en:'AI / LLM',    zh:'AI／LLM'},
-  {id:'trust', en:'Trust',       zh:'信任與安全'},
-  {id:'dlv',   en:'Delivery',    zh:'落地交付'},
-  {id:'dom',   en:'Domain',      zh:'領域'}
+  {id:'eng',   icon:'⚙️', en:'Engineering', zh:'工程'},
+  {id:'ai',    icon:'✨', en:'AI and LLMs', zh:'AI 與 LLM'},
+  {id:'trust', icon:'🔒', en:'Trust',       zh:'信任與安全'},
+  {id:'dlv',   icon:'🚀', en:'Delivery',    zh:'落地交付'},
+  {id:'dom',   icon:'🗺️', en:'Domain',      zh:'領域'}
 ];
 const TIERS = [
-  {en:'T1 Foundations', zh:'T1 基礎'},
-  {en:'T2 Builder', zh:'T2 Builder'},
-  {en:'T3 Deployer (FDE)', zh:'T3 Deployer（FDE）'},
-  {en:'T4 Advanced AI FDE', zh:'T4 進階 AI FDE'}
+  {en:'Foundations', zh:'基礎', en_t:'You can build and communicate', zh_t:'會做、會溝通'},
+  {en:'Builder', zh:'Builder', en_t:'You can build an AI system', zh_t:'能做出 AI 系統'},
+  {en:'Deployer', zh:'Deployer', en_t:'You can land it at a customer', zh_t:'能在客戶端落地'},
+  {en:'Advanced AI FDE', zh:'進階 AI FDE', en_t:'You can run mission-critical programs', zh_t:'能帶關鍵任務專案'}
 ];
 const ROLES = [
   {id:'fde',   en:'FDE',                   zh:'FDE',            axes:[3,1,2], en_d:'Technical execution on site: integrations, pipelines, prod hardening. Palantir "Delta".', zh_d:'現場技術執行：整合、資料管線、上線強化。Palantir「Delta」。', pay:'$135K–$330K'},
@@ -394,8 +467,8 @@ const PAY = [ // [label, lo, hi, class]
   ['Palantir · FDSE',135,200,''],['FD PM (Raydar, Talkdesk…)',150,255,'pm'],['Deployment Strategist',110,190,'st']
 ];
 const STATS = {
-  en:[['~1.2k','open FDE roles, ~480 companies (late Nov 2026, aggregator)'],['~$185K','US median base'],['~$225K','US median total comp'],['OpenAI · Palantir · Databricks','most active hirers']],
-  zh:[['~1.2k','FDE 職缺、約 480 家公司（2026-11 下旬，聚合網站）'],['~$185K','美國底薪中位數'],['~$225K','美國總薪酬中位數'],['OpenAI · Palantir · Databricks','最積極招募']]
+  en:[['~1.2k','open FDE roles, ~480 companies (late Nov 2026, aggregator)'],['~$185K','US median base'],['~$225K','US median total comp'],['OpenAI','top hirer (84 open roles), then Palantir 78, Databricks 45']],
+  zh:[['~1.2k','FDE 職缺、約 480 家公司（2026-11 下旬，聚合網站）'],['~$185K','美國底薪中位數'],['~$225K','美國總薪酬中位數'],['OpenAI','職缺最多（84 個），其次 Palantir 78、Databricks 45']]
 };
 const INSIGHTS = {
   en:[
@@ -415,158 +488,205 @@ const INSIGHTS = {
     ['最稀缺的是會做、又會跑 evals 的領域專家。','coding agent 讓 Build 的落差縮得很快，但領域上被信任的判斷力要好幾年才累積得到。']
   ]
 };
+
+const ICON = {py:'🐍',sql:'🗄️',cloud:'☁️',llm:'🧠',prompt:'💬',aicode:'🤖',write:'📝',domain:'🏭',
+  integ:'🔌',pipe:'🚰',tools:'🧰',rag:'🔎',agents:'🕹️',mcp:'🧩',sec:'🔐',discover:'👂',decomp:'🧱',workflow:'🔄',
+  prod:'🛡️',evals:'🎯',obs:'📈',cost:'💰',ft:'🎛️',scope:'📐',pilot:'🚩',adopt:'📣',roi:'💹',comply:'⚖️',rbac:'🔑',handover:'🤝',
+  ontology:'🕸️',autonomy:'🪜',mission:'🛰️',loop:'♻️',lead:'🧭'};
+
 const I18N = {
-  en:{sub:'Skill Tree',t_tree:'Skill tree',t_roles:'Roles',t_path:'Path',t_jobs:'Job market · Nov 2026',t_ins:'Insight',
-    h1:'Forward Deployed Engineering, as a skill tree',filter:'Highlight role:',all:'All',reset:'Reset progress',
-    prog:(a,b)=>`${a} / ${b} skills owned`,pick:'Select a skill in the tree to see what it is, what it needs, what it unlocks, and where to learn it.',
-    req:'Requires',unl:'Unlocks',roles:'Core for',res:'Learn',own:'I have this skill',none:'—',
-    locked:'Locked: prerequisites missing',avail:'Available: all prerequisites owned',owned:'Owned',
-    th:['Role','Build','Understand','Land','What they own','Posted base (US)'],tier:'Tier',lang:'中文'},
-  zh:{sub:'技能樹',t_tree:'技能樹',t_roles:'角色',t_path:'學習路徑',t_jobs:'職缺市場 · 2026-11',n_jobs:'職缺',t_ins:'洞見',
-    h1:'把 Forward Deployed Engineering 畫成技能樹',filter:'依角色標示：',all:'全部',reset:'清除進度',
-    prog:(a,b)=>`已具備 ${a} / ${b} 項技能`,pick:'點選技能樹裡的技能，看它是什麼、需要什麼、能解鎖什麼、去哪學。',
-    req:'前置技能',unl:'解鎖',roles:'核心角色',res:'學習資源',own:'我已具備這項技能',none:'—',
-    locked:'未解鎖：缺前置技能',avail:'可學：前置技能都已具備',owned:'已具備',
-    th:['角色','Build','Understand','Land','負責','公告底薪（美國）'],tier:'層級',lang:'EN',
-    lede:'FDE 進到單一客戶的環境裡，把通用平台變成正式上線的系統。這個角色由三個軸組成，市場也越來越常分開招這三種人。',
-    ax1:'🛠 Build 實作',ax1d:'在客戶的技術環境裡穩定運作：agents、RAG、整合、evals。',
-    ax2:'🧭 Understand 理解',ax2d:'知道這個領域的「好」是什麼：流程、標準答案、法規。',
-    ax3:'🚀 Land 落地',ax3d:'讓人真的用、證明價值：需求探索、基準線、試點、導入、ROI。',
-    tree_lede:'欄是層級、橫列是分支。點技能看說明與資源；標記你已具備的技能，接下來可學的技能會變成實線框。',
-    roles_lede:'同一個家族、不同主軸。點角色可在技能樹標示它的核心技能。',
-    path_lede:'六個階段。到第 4 階段時，你就有面試等級的作品集：一個 agent、一套 evals，以及一份含基準線的書面試點計畫。',
-    paynote:'職缺公告與聚合網站的美國底薪區間；各來源互有出入、每週變動，請以公司官網為準。來源見 docs/jobs-2026-11.md。',
-    quote:'模型能力成長得比企業吸收得快，FDE 就是補這個落差的人。課程大多在教 Build，面試和真實專案考的卻是 Understand 和 Land。多花的力氣要放在這裡。',
-    foot:'FDE Atlas · 內容 CC BY 4.0、程式 MIT · 2026-11-29 快照 · 與文中任何公司無關。'}
+  en:{lang:'中文', all:'Everything', all_d:'All 35 skills',
+    prog:(a,b)=>`${a} of ${b} learned`, route:(r,n,m)=>`${r} route: ${n} core skills, ${m} learned.`,
+    needs:'Learn these first', opens:'This opens up', core:'Core skill for', where:'Where to learn',
+    mark:'Mark as learned', unmark:'Learned. Click to undo.', none:'Nothing. This is a starting point.', top:'Nothing. This is a top skill.',
+    st_learned:'Learned', st_ready:'Ready to learn', st_locked:'Needs prerequisites', level:n=>`Level ${n}`,
+    showroute:'Show this route', build:'Build', underst:'Understand', land:'Land', cnt:(a,b)=>`${a}/${b} learned`},
+  zh:{lang:'EN', all:'全部', all_d:'全部 35 項技能',
+    prog:(a,b)=>`已學會 ${a} / ${b}`, route:(r,n,m)=>`${r} 路線：${n} 項核心技能，已學會 ${m} 項。`,
+    needs:'先學這些', opens:'學會後可以學', core:'核心角色', where:'去哪裡學',
+    mark:'標記為已學會', unmark:'已學會（再按一次取消）', none:'沒有，這是起點。', top:'沒有，這是最高階技能。',
+    st_learned:'已學會', st_ready:'可以學了', st_locked:'還缺前置技能', level:n=>`第 ${n} 級`,
+    showroute:'在地圖上看這條路線', build:'Build 實作', underst:'Understand 理解', land:'Land 落地', cnt:(a,b)=>`已學會 ${a}/${b}`,
+    n_map:'地圖', n_roles:'角色', n_path:'路徑', n_jobs:'職缺', n_ins:'洞見',
+    h1:'FDE 技能地圖',
+    sub:'FDE 在客戶的世界裡把系統做出來。這裡是這份工作背後的 35 項技能，從第一次呼叫 API，到關鍵任務部署。',
+    pick:'選一條路線', reset:'清除我的進度', k1:'已學會', k2:'可以學了', k3:'還缺前置技能',
+    roles_lead:'同一個職務家族、五種專長。各自偏重不同的組合：動手做、理解領域、在客戶端落地。',
+    path_h:'學習路徑', path_lead:'六個階段。完成第 4 階段時，你就有能在面試拿出來的作品：一個 agent、一套 evals，以及一份含基準線的書面試點計畫。',
+    jobs_h:'職缺市場，2026 年 11 月',
+    paynote:'職缺公告與聚合網站上的美國底薪區間。各來源數字不一、每週都在變，請以公司官網為準。來源列在 docs/jobs-2026-11.md。',
+    quote:'課程大多在教你怎麼做。面試和真實客戶考的，是你懂不懂他們的領域、能不能讓東西真的被用起來。',
+    foot:'FDE Atlas。內容 CC BY 4.0、程式 MIT。2026-11-29 快照。與文中任何公司無關。'}
 };
 
 /* ============================================================ STATE */
-let lang = 'en', role = null, sel = null, owned = new Set();
-try{ const s = localStorage.getItem('fde-atlas-owned'); if(s) owned = new Set(JSON.parse(s)); }catch(e){}
-try{ const l = localStorage.getItem('fde-atlas-lang'); if(l==='zh'||l==='en') lang = l; else if((navigator.language||'').startsWith('zh')) lang='zh'; }catch(e){}
-const byId = Object.fromEntries(SKILLS.map(s=>[s.id,s]));
-const children = {}; SKILLS.forEach(s=>s.req.forEach(r=>(children[r]=children[r]||[]).push(s.id)));
-const save = ()=>{ try{ localStorage.setItem('fde-atlas-owned', JSON.stringify([...owned])); }catch(e){} };
-const T = k => (I18N[lang][k] ?? I18N.en[k]);
-const nm = s => s[lang][0];
-const status = s => owned.has(s.id) ? 'owned' : (s.req.every(r=>owned.has(r)) ? 'avail' : 'locked');
-const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lang='en', route=null, sel=null, learned=new Set();
+try{ const s=localStorage.getItem('fde-atlas-owned'); if(s) learned=new Set(JSON.parse(s)); }catch(e){}
+try{ const l=localStorage.getItem('fde-atlas-lang'); if(l==='zh'||l==='en') lang=l; else if((navigator.language||'').toLowerCase().startsWith('zh')) lang='zh'; }catch(e){}
+const $=q=>document.querySelector(q);
+const byId=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
+const kids={}; SKILLS.forEach(s=>s.req.forEach(r=>(kids[r]=kids[r]||[]).push(s.id)));
+const T=k=>I18N[lang][k]??I18N.en[k];
+const nm=s=>s[lang][0];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const status=s=>learned.has(s.id)?'learned':(s.req.every(r=>learned.has(r))?'ready':'locked');
+const save=()=>{try{localStorage.setItem('fde-atlas-owned',JSON.stringify([...learned]))}catch(e){}};
+function ancestors(id,acc=new Set()){byId[id].req.forEach(r=>{if(!acc.has(r)){acc.add(r);ancestors(r,acc)}});return acc}
+const roleName=id=>{const r=ROLES.find(x=>x.id===id);return r?r[lang]:''};
 
-/* ============================================================ TREE LAYOUT */
-const COLW=222, NW=198, NH=42, VG=12, LP=14, LEFT=118, TOP=34;
-const pos = {}; let svgH = TOP; const lanes = [];
-BRANCHES.forEach(b=>{
-  const per = [1,2,3,4].map(t=>SKILLS.filter(s=>s.branch===b.id && s.tier===t));
-  const rows = Math.max(1, ...per.map(p=>p.length));
-  const h = rows*(NH+VG)-VG + LP*2;
-  lanes.push({b, y:svgH, h});
-  per.forEach((list,ti)=>{
-    const off = (rows-list.length)*(NH+VG)/2;
-    list.forEach((s,i)=>{ pos[s.id] = {x: LEFT + ti*COLW, y: svgH + LP + off + i*(NH+VG)}; });
-  });
-  svgH += h + 8;
-});
-const svgW = LEFT + 3*COLW + NW + 12;
-const NS='http://www.w3.org/2000/svg';
-const el = (t,a={},p)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; };
-const svg = document.getElementById('tree');
-svg.setAttribute('viewBox',`0 0 ${svgW} ${svgH}`); 
-
-function ancestors(id, acc=new Set()){ byId[id].req.forEach(r=>{ if(!acc.has(r)){acc.add(r); ancestors(r,acc);} }); return acc; }
-
-function drawTree(){
-  svg.innerHTML='';
-  const gL = el('g',{},svg), gE = el('g',{},svg), gN = el('g',{},svg);
-  lanes.forEach(l=>{
-    el('rect',{x:4,y:l.y,width:svgW-8,height:l.h,rx:10,class:'lane-bg'},gL);
-    const t = el('text',{x:14,y:l.y+20,class:'lane-label'},gL); t.textContent = l.b[lang];
-    el('rect',{x:4,y:l.y,width:4,height:l.h,rx:2,style:`fill:var(--${l.b.id})`},gL);
-  });
-  TIERS.forEach((t,i)=>{ const x = el('text',{x:LEFT+i*COLW,y:22,class:'tier-label'},gL); x.textContent=t[lang]; });
+/* ============================================================ MAP */
+function wp(s){
   const chain = sel ? ancestors(sel) : null;
+  const cls = ['wp',status(s)];
+  if(sel===s.id) cls.push('sel'); else if(chain && chain.has(s.id)) cls.push('chain');
+  if(route && !s.roles.includes(route)) cls.push('off');
+  const st = T('st_'+status(s));
+  return `<button class="${cls.join(' ')}" data-id="${s.id}" style="--c:var(--${s.branch})" aria-label="${esc(nm(s))}, ${esc(st)}"><span class="pin" aria-hidden="true">${ICON[s.id]||'•'}</span><span class="nm">${esc(nm(s))}</span></button>`;
+}
+function renderMap(){
+  let h=`<div class="ridge" aria-hidden="true"><svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path class="mt" d="M0,61 L0,56 L60,53 L120,55 L190,49 L250,51 L330,43 L400,45 L470,35 L530,38 L600,27 L660,30 L720,20 L780,23 L850,10 L900,14 L960,2 L1000,6 L1000,61 Z"/></svg></div>`;
+  TIERS.forEach((t,i)=>{ h+=`<div class="lvl" style="grid-column:${i+2}"><span class="lvn">${i+1}</span><span><b>${esc(t[lang])}</b><small>${esc(t[lang+'_t'])}</small></span></div>`; });
+  BRANCHES.forEach((b,bi)=>{
+    h+=`<div class="lane" style="grid-row:${bi+2};--c:var(--${b.id})"><span class="li" aria-hidden="true">${b.icon}</span>${esc(b[lang])}</div>`;
+    [1,2,3,4].forEach(t=>{ h+=`<div class="cell" style="grid-row:${bi+2};grid-column:${t+1}">${SKILLS.filter(s=>s.branch===b.id&&s.tier===t).map(wp).join('')}</div>`; });
+  });
+  $('#grid').innerHTML=h;
+  // mobile list
+  const openSet = new Set([...document.querySelectorAll('#mlist details[open]')].map(d=>d.dataset.t));
+  $('#mlist').innerHTML = TIERS.map((t,i)=>{
+    const list=SKILLS.filter(s=>s.tier===i+1), got=list.filter(s=>learned.has(s.id)).length;
+    const open = openSet.size ? openSet.has(String(i)) : i===0;
+    return `<details data-t="${i}" ${open?'open':''}><summary><span class="lvn">${i+1}</span><span><b>${esc(t[lang])}</b><small>${esc(t[lang+'_t'])}</small></span><span class="cnt">${T('cnt')(got,list.length)}</span></summary><div class="ml">${list.map(wp).join('')}</div></details>`;
+  }).join('');
+  requestAnimationFrame(()=>{ drawEdges(); drawContours(); });
+}
+function drawEdges(){
+  const svg=$('#edges'), grid=$('#grid');
+  if(getComputedStyle(grid).display==='none'){ svg.innerHTML=''; return; }
+  const m=$('#mapwrap').getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${m.width} ${m.height}`);
+  const chain = sel ? new Set([...ancestors(sel),sel]) : null;
+  const box=id=>grid.querySelector(`[data-id="${id}"]`).getBoundingClientRect();
+  let out='';
   SKILLS.forEach(s=>s.req.forEach(r=>{
-    const a=pos[r], b=pos[s.id];
-    const x1=a.x+NW, y1=a.y+NH/2, x2=b.x, y2=b.y+NH/2, mx=(x1+x2)/2;
-    const hl = sel && (s.id===sel || chain.has(s.id)) && (chain.has(r));
-    const dim = role && !(s.roles.includes(role) && byId[r].roles.includes(role));
-    el('path',{d:`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,class:'edge'+(hl?' hl':'')+(dim&&!hl?' dim':'')},gE);
+    const a=box(r), b=box(s.id);
+    const x1=a.right-m.left, y1=a.top+a.height/2-m.top, x2=b.left-m.left, y2=b.top+b.height/2-m.top, mx=(x1+x2)/2;
+    let c='';
+    if(chain && chain.has(s.id) && chain.has(r)) c='hot';
+    else if(route){ c = (s.roles.includes(route)&&byId[r].roles.includes(route)) ? 'rt' : 'faint'; }
+    else if(chain) c='faint';
+    out+=`<path class="${c}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
   }));
-  SKILLS.forEach(s=>{
-    const p=pos[s.id], st=status(s), col=`var(--${s.branch})`;
-    const dim = role && !s.roles.includes(role);
-    const g = el('g',{class:`node ${st}`+(sel===s.id?' sel':'')+(dim?' dim':''),transform:`translate(${p.x},${p.y})`,tabindex:0,role:'button','aria-label':`${nm(s)} (${T(st)})`,'data-id':s.id},gN);
-    el('rect',{width:NW,height:NH,rx:9,style:`stroke:${col};fill:${st==='owned'?col:'var(--surface)'}`},g);
-    if(st!=='owned') el('rect',{x:0,y:0,width:5,height:NH,rx:2,style:`fill:${col};stroke:none`},g);
-    const t = el('text',{x:14,y:NH/2+4.5},g); t.textContent = nm(s);
-    if(st==='owned'){ const c=el('text',{x:NW-20,y:NH/2+5},g); c.textContent='✓'; }
-    g.addEventListener('click',()=>select(s.id));
-    g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(s.id); } });
-  });
+  // draw hot edges last so they sit on top
+  svg.innerHTML = out.split('<path').filter(Boolean).map(p=>'<path'+p).sort((p,q)=>(p.includes('"hot"')?1:0)-(q.includes('"hot"')?1:0)).join('');
+}
+function drawContours(){
+  const w=$('#mapwrap').clientWidth, h=$('#mapwrap').clientHeight, svg=$('#contours');
+  if(!w||!h) return;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let out='';
+  for(let i=0;i<22;i++){
+    const base=(i+0.5)*h/22; let d='';
+    for(let x=0;x<=w;x+=24){
+      const k=x/w; // lines rise and bunch toward the right, like a slope
+      const y=base - k*k*h*0.18 + Math.sin(x/140+i*0.9)*10 + Math.sin(x/53+i*2.1)*4;
+      d+=(x?'L':'M')+x.toFixed(0)+','+y.toFixed(1);
+    }
+    out+=`<path d="${d}"/>`;
+  }
+  svg.innerHTML=out;
 }
 
-/* ============================================================ PANEL */
-function select(id){ sel = (sel===id && window.innerWidth>980) ? sel : id; drawTree(); drawPanel(); const n=svg.querySelector(`[data-id="${id}"]`); if(n) n.focus({preventScroll:true}); if(window.innerWidth<=980) document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'}); }
-function tagList(ids){ return ids.length ? ids.map(i=>`<button class="tag" data-go="${i}">${esc(nm(byId[i]))}</button>`).join('') : `<span class="hint">${T('none')}</span>`; }
-function drawPanel(){
-  const P = document.getElementById('panel');
-  if(!sel){ P.innerHTML = `<p class="hint">${T('pick')}</p>`; return; }
-  const s = byId[sel], st = status(s), br = BRANCHES.find(b=>b.id===s.branch);
-  P.innerHTML = `
-    <h3>${esc(nm(s))}</h3>
-    <div class="meta"><span style="color:var(--${s.branch});font-weight:700">● ${esc(br[lang])}</span> · ${esc(TIERS[s.tier-1][lang])} · ${T(st)}</div>
-    <p>${esc(s[lang][1])}</p>
-    <h4>${T('req')}</h4><div>${tagList(s.req)}</div>
-    <h4>${T('unl')}</h4><div>${tagList(children[s.id]||[])}</div>
-    <h4>${T('roles')}</h4><div>${s.roles.map(r=>{const o=ROLES.find(x=>x.id===r);return `<button class="tag" data-role="${r}">${esc(o[lang])}</button>`}).join('')}</div>
-    <h4>${T('res')}</h4><ul>${s.res.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join('')}</ul>
-    <label class="own"><input type="checkbox" id="ownBox" ${owned.has(s.id)?'checked':''}> ${T('own')}</label>`;
-  P.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(b.dataset.go));
-  P.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
-  P.querySelector('#ownBox').onchange = e=>{ e.target.checked ? owned.add(s.id) : owned.delete(s.id); save(); drawTree(); drawProgress(); drawPanel(); };
+/* ============================================================ CONTROLS */
+function renderRoutes(){
+  const opts=[{id:null,n:T('all'),d:T('all_d')}].concat(ROLES.map(r=>({id:r.id,n:r[lang],d:`${SKILLS.filter(s=>s.roles.includes(r.id)).length} ${lang==='zh'?'項核心技能':'core skills'}`})));
+  $('#routes').innerHTML=opts.map(o=>`<button class="rbtn" data-route="${o.id||''}" aria-pressed="${route===o.id}"><b>${esc(o.n)}</b><small>${esc(o.d)}</small></button>`).join('');
+}
+function renderBar(){
+  $('#prog').textContent=T('prog')(learned.size,SKILLS.length);
+  $('#fill').style.width=(learned.size/SKILLS.length*100)+'%';
+  if(route){ const core=SKILLS.filter(s=>s.roles.includes(route)); $('#routeinfo').textContent=T('route')(roleName(route),core.length,core.filter(s=>learned.has(s.id)).length); }
+  else $('#routeinfo').textContent='';
+}
+function setRoute(r, scroll){
+  route = r || null; renderRoutes(); renderBar(); renderMap();
+  if(scroll) $('#map').scrollIntoView({behavior:'smooth'});
 }
 
-/* ============================================================ OTHER SECTIONS */
-function setRole(r){ role = (role===r) ? null : r; drawChips(); drawTree(); document.getElementById('tree-sec').scrollIntoView({behavior:'smooth'}); }
-function drawChips(){
-  const c = document.getElementById('roleChips');
-  c.innerHTML = `<button class="chip" data-r="" aria-pressed="${!role}">${T('all')}</button>` + ROLES.map(r=>`<button class="chip" data-r="${r.id}" aria-pressed="${role===r.id}">${esc(r[lang])}</button>`).join('');
-  c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ role = b.dataset.r || null; drawChips(); drawTree(); });
+/* ============================================================ DRAWER */
+let lastFocus=null;
+function openDrawer(id){
+  sel=id; lastFocus=document.activeElement; renderDrawer(); renderMap();
+  $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); $('#scrim').classList.add('on');
+  $('#dclose').focus({preventScroll:true});
 }
-function drawProgress(){ document.getElementById('progress').textContent = T('prog')(owned.size, SKILLS.length); }
-function drawLegend(){
-  document.getElementById('legend').innerHTML = BRANCHES.map(b=>`<span><i style="background:var(--${b.id})"></i>${esc(b[lang])}</span>`).join('') +
-    `<span>▭ ${T('avail')}</span><span>┅ ${T('locked')}</span><span>■ ${T('owned')}</span>`;
+function closeDrawer(){
+  sel=null; $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); $('#scrim').classList.remove('on');
+  renderMap(); if(lastFocus && document.body.contains(lastFocus)) lastFocus.focus({preventScroll:true});
 }
-function drawRoles(){
-  const th = T('th'), dots = n=>'●'.repeat(n)+'<span style="opacity:.25">'+'●'.repeat(3-n)+'</span>';
-  document.getElementById('rolesTable').innerHTML = `<thead><tr>${th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>` +
-    ROLES.map(r=>`<tr><td><button class="tag" data-role="${r.id}" style="font-weight:700">${esc(r[lang])}</button></td>
-      <td class="dots" data-l="${th[1]}">${dots(r.axes[0])}</td><td class="dots" data-l="${th[2]}">${dots(r.axes[1])}</td><td class="dots" data-l="${th[3]}">${dots(r.axes[2])}</td>
-      <td>${esc(lang==='zh'?r.zh_d:r.en_d)}</td><td style="white-space:nowrap" data-l="${th[5]}">${esc(r.pay)}</td></tr>`).join('') + '</tbody>';
-  document.querySelectorAll('#rolesTable [data-role]').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+function chipList(ids, empty){
+  return ids.length ? `<div class="chips">${ids.map(i=>{const s=byId[i];return `<button class="chip" data-open="${i}" style="--c:var(--${s.branch})"><span aria-hidden="true">${ICON[i]}</span>${esc(nm(s))}</button>`}).join('')}</div>` : `<p class="muted" style="margin:0">${empty}</p>`;
 }
-function drawStages(){ document.getElementById('stages').innerHTML = STAGES.map(s=>`<div class="card stage"><b>${esc(s[lang][0])}</b><span>${esc(s[lang][1])}</span></div>`).join(''); }
-function drawJobs(){
-  document.getElementById('stats').innerHTML = STATS[lang].map(([a,b])=>`<div class="card stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
-  const L=100,H=350, pct=v=>((v-L)/(H-L)*100);
-  document.getElementById('payRows').innerHTML = PAY.map(([n,lo,hi,c])=>`<div class="payrow"><div>${esc(n)}</div><div class="track" role="img" aria-label="${esc(n)}: $${lo}K to $${hi}K"><div class="rng ${c}" style="left:${pct(lo)}%;width:${pct(hi)-pct(lo)}%"></div></div></div>`).join('');
+function renderDrawer(){
+  if(!sel) return;
+  const s=byId[sel], b=BRANCHES.find(x=>x.id===s.branch), st=status(s), on=learned.has(s.id);
+  $('#dbody').innerHTML=`
+    <div class="dhead"><span class="pin" style="--c:var(--${s.branch});${on?`background:var(--${s.branch})`:''}">${ICON[s.id]}</span><h3 id="dTitle">${esc(nm(s))}</h3></div>
+    <div class="chips">
+      <span class="chip" style="--c:var(--${s.branch})"><span class="dot"></span>${esc(b[lang])}</span>
+      <span class="chip">${esc(T('level')(s.tier))}: ${esc(TIERS[s.tier-1][lang])}</span>
+      <span class="chip">${esc(T('st_'+st))}</span>
+    </div>
+    <p class="ddesc">${esc(s[lang][1])}</p>
+    <h4>${T('needs')}</h4>${chipList(s.req,T('none'))}
+    <h4>${T('opens')}</h4>${chipList(kids[s.id]||[],T('top'))}
+    <h4>${T('core')}</h4><div class="chips">${s.roles.map(r=>`<button class="chip" data-route-go="${r}">${esc(roleName(r))}</button>`).join('')}</div>
+    <h4>${T('where')}</h4><ul>${s.res.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join('')}</ul>
+    <button class="learn ${on?'done':''}" id="learnBtn">${on?T('unmark'):T('mark')}</button>`;
 }
-function drawInsights(){ document.getElementById('insights').innerHTML = INSIGHTS[lang].map(([a,b])=>`<div class="card ins"><b>${esc(a)}</b>${esc(b)}</div>`).join(''); }
+
+/* ============================================================ SECTIONS */
+function renderRoles(){
+  $('#roleCards').innerHTML=ROLES.map(r=>`<article class="role">
+    <b>${esc(r[lang])}</b><p>${esc(lang==='zh'?r.zh_d:r.en_d)}</p>
+    <div class="axbar"><span>${T('build')}</span><i style="--w:${r.axes[0]/3*100}%"></i></div>
+    <div class="axbar"><span>${T('underst')}</span><i style="--w:${r.axes[1]/3*100}%"></i></div>
+    <div class="axbar"><span>${T('land')}</span><i style="--w:${r.axes[2]/3*100}%"></i></div>
+    <span class="pay">${esc(r.pay)}</span>
+    <button data-route-go="${r.id}">${T('showroute')}</button></article>`).join('');
+}
+function renderSteps(){ $('#steps').innerHTML=STAGES.map(s=>`<li><b>${esc(s[lang][0])}</b><span>${esc(s[lang][1])}</span></li>`).join(''); }
+function renderJobs(){
+  $('#stats').innerHTML=STATS[lang].map(([a,b])=>`<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+  const L=100,H=350,p=v=>(v-L)/(H-L)*100;
+  $('#pay').innerHTML=PAY.map(([n,lo,hi,c])=>`<div class="payrow"><span>${esc(n)}</span><div class="tr" role="img" aria-label="${esc(n)}: $${lo}K to $${hi}K"><div class="rg ${c}${hi>290?' lf':''}" style="left:${p(lo)}%;width:${p(hi)-p(lo)}%"><span>$${lo}K–$${hi}K</span></div></div></div>`).join('');
+}
+function renderAcc(){
+  const open=new Set([...document.querySelectorAll('#acc details[open]')].map(d=>d.dataset.i));
+  $('#acc').innerHTML=INSIGHTS[lang].map(([a,b],i)=>`<details data-i="${i}" ${open.has(String(i))||(!open.size&&i===0)?'open':''}><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('');
+}
 function applyLang(){
-  document.documentElement.lang = lang==='zh' ? 'zh-Hant-TW' : 'en';
-  document.querySelectorAll('[data-i18n]').forEach(e=>{
-    const k=e.dataset.i18n; if(!e.dataset.en) e.dataset.en = e.textContent;
-    e.textContent = lang==='zh' ? (I18N.zh[k] ?? e.dataset.en) : e.dataset.en;
-  });
-  document.getElementById('langBtn').textContent = T('lang');
-  drawChips(); drawLegend(); drawProgress(); drawTree(); drawPanel(); drawRoles(); drawStages(); drawJobs(); drawInsights();
+  document.documentElement.lang = lang==='zh'?'zh-Hant-TW':'en';
+  document.querySelectorAll('[data-i18n]').forEach(e=>{ const k=e.dataset.i18n; if(!e.dataset.en) e.dataset.en=e.textContent; e.textContent = lang==='zh'?(I18N.zh[k]??e.dataset.en):e.dataset.en; });
+  $('#langBtn').textContent=T('lang');
+  renderRoutes(); renderBar(); renderMap(); renderDrawer(); renderRoles(); renderSteps(); renderJobs(); renderAcc();
 }
-document.getElementById('langBtn').onclick = ()=>{ lang = lang==='en'?'zh':'en'; try{localStorage.setItem('fde-atlas-lang',lang);}catch(e){} applyLang(); };
-document.getElementById('themeBtn').onclick = ()=>{
-  const root=document.documentElement, cur=root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  root.dataset.theme = cur==='dark'?'light':'dark';
-};
-document.getElementById('resetBtn').onclick = ()=>{ owned.clear(); save(); drawTree(); drawProgress(); drawPanel(); };
+
+/* ============================================================ EVENTS */
+document.addEventListener('click',e=>{
+  const w=e.target.closest('[data-id]'); if(w){ openDrawer(w.dataset.id); return; }
+  const o=e.target.closest('[data-open]'); if(o){ sel=o.dataset.open; renderDrawer(); renderMap(); $('#drawer').scrollTop=0; return; }
+  const rg=e.target.closest('[data-route-go]'); if(rg){ if(sel) closeDrawer(); setRoute(rg.dataset.routeGo,true); return; }
+  const rt=e.target.closest('[data-route]'); if(rt){ setRoute(rt.dataset.route, false); return; }
+  if(e.target.id==='learnBtn'){ learned.has(sel)?learned.delete(sel):learned.add(sel); save(); renderDrawer(); renderMap(); renderBar(); return; }
+});
+$('#scrim').onclick=closeDrawer; $('#dclose').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && sel) closeDrawer(); });
+$('#langBtn').onclick=()=>{ lang=lang==='en'?'zh':'en'; try{localStorage.setItem('fde-atlas-lang',lang)}catch(e){} applyLang(); };
+$('#themeBtn').onclick=()=>{ const r=document.documentElement, cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); r.dataset.theme=cur==='dark'?'light':'dark'; };
+$('#resetBtn').onclick=()=>{ learned.clear(); save(); renderMap(); renderBar(); renderDrawer(); };
+new ResizeObserver(()=>{ drawEdges(); drawContours(); }).observe($('#mapwrap'));
+if(document.fonts) document.fonts.ready.then(()=>{ drawEdges(); drawContours(); });
 applyLang();
 </script>
 </body>
